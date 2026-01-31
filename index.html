@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine? 🌷</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    background:#0f0f1f;
+    font-family:'Roboto',sans-serif;
+  }
+
+  #container {
+    width:100vw;
+    height:100vh;
+    position:relative;
+    overflow:hidden;
+  }
+
+  /* ── Tulip styles ──────────────────────────────────────────────── */
+  .tulip {
+    position:absolute;
+    width:18vmin;
+    height:18vmin;
+    pointer-events:none;
+    user-select:none;
+    opacity:0.88;
+  }
+
+  .container {
+    width:100%;
+    height:100%;
+    position:relative;
+    animation:spin 28s linear infinite;
+  }
+
+  .common {
+    position:absolute;
+    width:5.8vmin;
+    height:4.8vmin;
+    left:50%;
+    top:50%;
+    border-radius:0 12vmin 0 15vmin;
+    transform-origin:0 0;
+    box-shadow:inset 0 0 0 0.1vmin rgba(255,255,255,0.35),
+                0 0 1.1vmin rgba(255,255,255,0.55);
+  }
+
+  .white .common  { background:#fefefe; box-shadow:inset 0 0 0 0.1vmin #f0f0f0, 0 0 1.2vmin #e8e8e8; }
+  .pink .common   { background:#f6b1c3; box-shadow:inset 0 0 0 0.1vmin #fde6ec, 0 0 1.2vmin #e88aa3; }
+  .gold .common   { background:#f5c842; box-shadow:inset 0 0 0 0.1vmin #fff2c6, 0 0 1.3vmin #d4a017; }
+
+  .common { transform:translate(-50%,-50%) rotate(var(--rot)); }
+
+  .common:nth-child(1) { --rot:45deg;  }
+  .common:nth-child(2) { --rot:90deg;  }
+  .common:nth-child(3) { --rot:135deg; }
+  .common:nth-child(4) { --rot:180deg; }
+  .common:nth-child(5) { --rot:225deg; }
+  .common:nth-child(6) { --rot:270deg; }
+  .common:nth-child(7) { --rot:315deg; }
+  .common:nth-child(8) { --rot:0deg;   }
+
+  @keyframes spin {
+    from { transform:rotate(0deg); }
+    to   { transform:rotate(360deg); }
+  }
+
+  /* Slow random drifting */
+  .drift {
+    position:absolute;
+    animation:drift 120s linear infinite;
+  }
+
+  @keyframes drift {
+    0%   { transform:translate(0%,0%) rotate(0deg); }
+    25%  { transform:translate(12%,8%) rotate(45deg); }
+    50%  { transform:translate(-8%,14%) rotate(90deg); }
+    75%  { transform:translate(-14%,-10%) rotate(135deg); }
+    100% { transform:translate(0%,0%) rotate(180deg); }
+  }
+
+  /* ── Proposal content ──────────────────────────────────────── */
+  #text-content {
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    color:#e0e0e0;
+    text-align:center;
+    z-index:10;
+    opacity:0;
+    transition:opacity 1.2s ease;
+  }
+
+  h1 {
+    font-size:clamp(2.5rem,9vw,5rem);
+    font-weight:700;
+    margin-bottom:40px;
+    letter-spacing:1px;
+  }
+
+  p.intro {
+    font-size:clamp(1.1rem,5vw,1.6rem);
+    line-height:1.6;
+    font-weight:300;
+    max-width:90%;
+    margin-bottom:20px;
+  }
+
+  .buttons {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:24px;
+    width:100%;
+    max-width:360px;
+    margin-top:40px;
+  }
+
+  button {
+    width:100%;
+    padding:18px 40px;
+    font-size:clamp(1.3rem,5.5vw,1.7rem);
+    font-weight:600;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    transition:all 0.3s ease;
+    box-shadow:0 5px 18px rgba(0,0,0,0.4);
+  }
+
+  #yesBtn { background:linear-gradient(135deg,#4CAF50,#388E3C); color:white; }
+  #yesBtn:hover { transform:scale(1.07); box-shadow:0 10px 30px rgba(76,175,80,0.6); }
+
+  #noBtn { background:linear-gradient(135deg,#f44336,#d32f2f); color:white; position:static; }
+  #noBtn.moving { position:fixed; z-index:100; }
+
+  #confetti-layer { position:absolute; inset:0; pointer-events:none; z-index:999; }
+  .confetti { position:absolute; border-radius:3px; }
+
+  @keyframes vibrate {
+    0%,100% { transform:translate(0,0) scale(1); }
+    10%,30%,50%,70%,90% { transform:translate(-6px,0) scale(1.05); }
+    20%,40%,60%,80%     { transform:translate(6px,0) scale(1.05); }
+  }
+  .vibrate { animation:vibrate 0.4s; }
+
+  /* Background tulips layer */
+  #bg-tulips {
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    z-index:5;
+    opacity:0;
+    transition:opacity 1.8s ease 0.6s;
+  }
+</style>
+</head>
+<body>
+
+<div id="container">
+  <div id="flowers"></div>           <!-- intro floating tulips -->
+  <div id="bg-tulips"></div>         <!-- slow background decoration -->
+
+  <div id="text-content">
+    <p class="intro">There are some choices that are just not worth the risk...</p>
+    <p class="intro">I'm not throwing away my shot...</p>
+
+    <div id="proposal" style="opacity:0; transition:opacity 1.5s ease;">
+      <h1>Will you be my Valentine?</h1>
+      <div class="buttons">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="confetti-layer"></div>
+</div>
+
+<script>
+// ────────────────────────────────────────────────
+const noMessages = ["Nice try 🤣","That was close","Nope, not today","Try again","The universe disagrees","Your cursor is too slow"];
+let stage = 1;
+let noAttempts = 0;
+const maxAttempts = noMessages.length;
+
+const flowersDiv    = document.getElementById('flowers');
+const bgTulipsDiv   = document.getElementById('bg-tulips');
+const textContent   = document.getElementById('text-content');
+const proposal      = document.getElementById('proposal');
+const yesBtn        = document.getElementById('yesBtn');
+const noBtn         = document.getElementById('noBtn');
+const confettiLayer = document.getElementById('confetti-layer');
+
+// Create intro floating tulips (pink most, gold medium, white least)
+function createIntroTulips() {
+  const colors = [
+    ...Array(14).fill('pink'),   // most pink
+    ...Array(10).fill('gold'),   // medium gold
+    ...Array(6).fill('white')    // least white
+  ];
+
+  for (let i = 0; i < colors.length; i++) {
+    const color = colors[i];
+    const tulip = document.createElement('div');
+    tulip.className = `tulip ${color} drift`;
+
+    const x = Math.random() * 100;
+    const y = Math.random() * 100;
+    tulip.style.left = x + 'vw';
+    tulip.style.top  = y + 'vh';
+
+    const scale = 0.7 + Math.random() * 0.9;
+    tulip.style.transform = `translate(-50%,-50%) scale(${scale})`;
+
+    const cont = document.createElement('div');
+    cont.className = 'container';
+    for (let p = 0; p < 8; p++) {
+      const petal = document.createElement('div');
+      petal.className = 'common';
+      cont.appendChild(petal);
+    }
+    tulip.appendChild(cont);
+    flowersDiv.appendChild(tulip);
+
+    // Slow random velocity
+    let dx = (Math.random() - 0.5) * 0.12;
+    let dy = (Math.random() - 0.5) * 0.12;
+    let rotSpeed = (Math.random() - 0.5) * 0.4;
+
+    setInterval(() => {
+      if (stage !== 1) return;
+
+      let left = parseFloat(tulip.style.left);
+      let top  = parseFloat(tulip.style.top);
+      let rot  = parseFloat(tulip.style.transform?.match(/rotate\(([^)]+)\)/)?.[1] || 0);
+
+      left += dx;
+      top  += dy;
+      rot += rotSpeed;
+
+      if (left < 5 || left > 95) dx *= -1;
+      if (top  < 5 || top  > 95) dy *= -1;
+
+      tulip.style.left = left + 'vw';
+      tulip.style.top  = top + 'vh';
+      tulip.style.transform = `translate(-50%,-50%) scale(${scale}) rotate(${rot}deg)`;
+    }, 120);
+  }
+}
+
+// Create subtle background tulips (pink most, gold medium, white least, edge positions)
+function createBackgroundTulips() {
+  const positions = [
+    {left:'8%',  top:'8%'},   {left:'92%', top:'8%'},
+    {left:'8%',  top:'92%'},  {left:'92%', top:'92%'},
+    {left:'6%',  top:'50%'},  {left:'94%', top:'50%'},
+    {left:'50%', top:'6%'},   {left:'50%', top:'94%'}
+  ];
+
+  const colors = [
+    'pink', 'pink', 'pink', 'pink',   // most pink
+    'gold', 'gold', 'gold',           // medium gold
+    'white'                           // least white
+  ];
+
+  positions.forEach((pos, i) => {
+    const color = colors[i % colors.length];
+    const tulip = document.createElement('div');
+    tulip.className = `tulip ${color}`;
+
+    tulip.style.left = pos.left;
+    tulip.style.top  = pos.top;
+    tulip.style.transform = `translate(-50%,-50%) scale(${0.9 + Math.random()*0.4})`;
+
+    const cont = document.createElement('div');
+    cont.className = 'container';
+    for (let p = 0; p < 8; p++) {
+      const petal = document.createElement('div');
+      petal.className = 'common';
+      cont.appendChild(petal);
+    }
+    tulip.appendChild(cont);
+
+    // Slow random drifting for background
+    let dx = (Math.random() - 0.5) * 0.08;
+    let dy = (Math.random() - 0.5) * 0.08;
+    let rotSpeed = (Math.random() - 0.5) * 0.25;
+
+    setInterval(() => {
+      let left = parseFloat(tulip.style.left);
+      let top  = parseFloat(tulip.style.top);
+      let rot  = parseFloat(tulip.style.transform?.match(/rotate\(([^)]+)\)/)?.[1] || 0);
+
+      left += dx;
+      top  += dy;
+      rot += rotSpeed;
+
+      if (left < 5 || left > 95) dx *= -1;
+      if (top  < 5 || top  > 95) dy *= -1;
+
+      tulip.style.left = left + '%';
+      tulip.style.top  = top + '%';
+      tulip.style.transform = `translate(-50%,-50%) scale(${parseFloat(tulip.style.transform.match(/scale\(([^)]+)\)/)?.[1] || 1)}) rotate(${rot}deg)`;
+    }, 150);
+
+    bgTulipsDiv.appendChild(tulip);
+  });
+}
+
+createIntroTulips();
+
+// Transition sequence
+setTimeout(() => {
+  if (stage !== 1) return;
+
+  let opacity = 1;
+  const fade = setInterval(() => {
+    opacity -= 0.035;
+    flowersDiv.style.opacity = opacity;
+    if (opacity <= 0) {
+      clearInterval(fade);
+      flowersDiv.style.display = 'none';
+
+      textContent.style.opacity = 1;
+      bgTulipsDiv.style.opacity = 1;
+      createBackgroundTulips();
+
+      setTimeout(() => {
+        proposal.style.opacity = 1;
+      }, 5000);
+
+      stage = 2;
+    }
+  }, 60);
+}, 5200);
+
+// ─── Yes / No / Confetti (unchanged) ────────────────────────────────────────
+yesBtn.addEventListener('click', () => {
+  yesBtn.classList.add('vibrate');
+  setTimeout(() => {
+    yesBtn.classList.remove('vibrate');
+    launchConfetti(7);
+  }, 400);
+});
+
+function launchConfetti(durationSeconds) {
+  const colors = ['#FF6B6B','#4ECDC4','#FFE66D','#95E1D3','#F38181','#AA96DA','#FF1493','#00CED1','#FFD700','#FF69B4'];
+  const end = Date.now() + durationSeconds * 1000;
+
+  function burst() {
+    if (Date.now() > end) return;
+    for (let i = 0; i < 55; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.style.left = Math.random()*100 + '%';
+      c.style.top = '-15%';
+      const sz = 6 + Math.random()*14;
+      c.style.width = sz + 'px';
+      c.style.height = sz * (0.6 + Math.random()*0.8) + 'px';
+      c.style.background = colors[Math.floor(Math.random()*colors.length)];
+      c.style.transform = `rotate(${Math.random()*360}deg)`;
+      confettiLayer.appendChild(c);
+
+      let y=-15, vy=0.9+Math.random()*1.8, vx=(Math.random()-0.5)*3;
+      let g=0.045+Math.random()*0.03;
+      let spin=(Math.random()-0.5)*7;
+
+      function fall() {
+        y+=vy; vy+=g; vx*=0.992;
+        c.style.top = y + '%';
+        c.style.left = (parseFloat(c.style.left) + vx) + '%';
+        c.style.transform = `rotate(${parseFloat(c.style.transform.match(/-?\d+/)?.[0]||0) + spin}deg)`;
+        if (y < 150) requestAnimationFrame(fall); else c.remove();
+      }
+      fall();
+    }
+    setTimeout(burst, 280 + Math.random()*320);
+  }
+  burst();
+}
+
+noBtn.addEventListener('mouseenter', moveNo);
+noBtn.addEventListener('touchstart', moveNo);
+noBtn.addEventListener('click', e => { e.preventDefault(); moveNo(e); });
+
+function moveNo(e) {
+  e.preventDefault();
+  if (noAttempts >= maxAttempts) {
+    noBtn.classList.remove('moving');
+    noBtn.style.left = 'auto';
+    noBtn.style.top = 'auto';
+    noBtn.style.position = 'static';
+    noBtn.textContent = "No";
+    noAttempts = 0;
+    return;
+  }
+  noAttempts++;
+  const rect = container.getBoundingClientRect();
+  const btnRect = noBtn.getBoundingClientRect();
+  let newX = Math.random() * (rect.width - btnRect.width - 80) + 40;
+  let newY = Math.random() * (rect.height - btnRect.height - 80) + 40;
+  noBtn.classList.add('moving');
+  noBtn.style.left = newX + 'px';
+  noBtn.style.top  = newY + 'px';
+  noBtn.textContent = noAttempts < noMessages.length ? noMessages[noAttempts-1] : "Really? 😭";
+}
+</script>
+
+</body>
+</html>
